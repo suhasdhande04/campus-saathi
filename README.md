@@ -1,26 +1,32 @@
 # CampusSaathi
 
-A campus facility finder for students and visitors. Select drinking water or a washroom, choose a building and read the floor and landmark directions.
+A student visiting a campus finds a water filter, flags a leak and sees alternative locations. Someone else can confirm the same problem. The demo desk closes the ticket after a simulated repair.
 
-**Prototype with fictional locations.** The sample directory does not describe IIT Patna. Verify each entry before using this for real directions.
+## Start
 
-## Run in VS Code
-
-Open the project folder and run these commands in its terminal.
+Open the folder containing app.py in VS Code and run the following in the terminal.
 
 ```sh
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-## How it works
+## Try a two-window demo
 
-- `data/facilities.csv` holds six sample places. Each has a stable ID for future issue reports.
-- `app.py` reads the rows, filters them by facility and building and displays the matches.
-- Streamlit reruns the Python script when a visitor changes a selection.
+1. Open Pulse. Report a leaking tap at W01. The default 0.5 L/min is an editable assumption.
+2. In another tab, open the same URL. Select **I see this too**. Watch the confirmation count in the first window. Pulse refreshes every three seconds.
+3. Open Facilities. W01 now has a warning and other water filters are listed as alternatives. No open report does not guarantee availability.
+4. Choose Demo desk, mark the issue fixed, then expand Resolved issues. The estimate stops at closure.
 
-Try **Water filter** and **Library**. The first-floor filter W02 should appear. Switch to **Washroom** to find R02 on the ground floor. Select **Student Centre** to test the empty result.
+## Explain the code
 
-## Planned next step
+- **app.py** uses Streamlit to draw the views. Each visitor session gets a random ID. A small fragment refreshes the board.
+- **reports.py** uses Python's built-in SQLite support to share one database across sessions on the same server. A unique index allows one open report per facility and issue type. A session can only confirm a given issue once and cannot confirm its own report. A new tab can create a new session.
+- **data/facilities.csv** stores the fictional directory. The ID connects a facility to its tickets.
+- **style.css**, **header.html** and **.streamlit/config.toml** control presentation.
 
-Allow a visitor to flag a leaking tap or a faulty filter by its ID and show alternative locations. This first version only supports finding facilities.
+Priority is rule-based. Leaks and water outages start high. Other reports turn high at three additional confirmations or one hour. Estimated litres lost equals the entered flow rate in litres per minute multiplied by elapsed minutes since the report. This is a scenario estimate, not a sensor reading or a measurement of water saved.
+
+## Prototype limits
+
+All places are fictional. The demo desk is open to everyone and sends no messages. Enter no personal data. The local file data/pulse.sqlite3 is excluded from Git and can disappear on cloud restart or redeployment. A permanent service would need hosted storage, verified members, protected maintenance access and approved reporting channels.
