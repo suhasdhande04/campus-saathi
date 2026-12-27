@@ -1,0 +1,5 @@
+class: Overview
+fields:
+  places: List<Place>
+  issues: List<IssueView>
+  serverTime: DateTime

@@ -1,0 +1,20 @@
+name: campussaathi_server
+publish_to: none
+environment:
+  sdk: ^3.12.2
+resolution: workspace
+dependencies:
+  serverpod: 4.2.0
+dev_dependencies:
+  serverpod_test: 4.2.0
+  test: ^1.25.5
+serverpod:
+  scripts:
+    flutter_build:
+      windows: >-
+        cd /D ..\campussaathi_flutter
+        && call flutter build web --base-href / --no-web-resources-cdn
+        && xcopy /E /I /Y build\web ..\campussaathi_server\web\app
+      posix: |
+        cd ../campussaathi_flutter
+        flutter build web --base-href / --no-web-resources-cdn --output ../campussaathi_server/web/app

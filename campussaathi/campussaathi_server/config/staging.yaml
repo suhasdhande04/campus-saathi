@@ -1,0 +1,25 @@
+apiServer:
+  port: 8080
+  publicHost: campussaathi.api.serverpod.space
+  publicPort: 443
+  publicScheme: https
+insightsServer:
+  port: 8081
+  publicHost: campussaathi.insights.serverpod.space
+  publicPort: 443
+  publicScheme: https
+webServer:
+  port: 8082
+  publicHost: campussaathi.serverpod.space
+  publicPort: 443
+  publicScheme: https
+database:
+  host: database.private-production.examplepod.com
+  port: 5432
+  name: serverpod
+  user: postgres
+  requireSsl: true
+maxRequestSize: 524288
+sessionLogs:
+  consoleEnabled: true
+  persistentEnabled: false

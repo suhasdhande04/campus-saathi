@@ -1,0 +1,8 @@
+name: campus_saathi_workspace
+publish_to: none
+environment:
+  sdk: ^3.12.2
+workspace:
+  - campussaathi_client
+  - campussaathi_server
+  - campussaathi_flutter

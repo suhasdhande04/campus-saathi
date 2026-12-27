@@ -1,0 +1,15 @@
+class: Ticket
+table: saathi_ticket
+serverOnly: true
+fields:
+  place: String
+  kind: String
+  flow: double
+  opened: DateTime
+  fixed: DateTime?
+  creator: String
+  openKey: String?
+indexes:
+  saathi_ticket_unique:
+    fields: openKey
+    unique: true

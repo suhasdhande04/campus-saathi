@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#083c37">
+  <meta name="description" content="Find campus facilities, report a fault and follow the fix. A shared campus demo.">
+  <title>CampusSaathi</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>body {margin:0;background:#f6f8f5;color:#08665a;font:600 18px system-ui}#wait{position:fixed;inset:0;display:grid;place-items:center}</style>
+</head>
+<body>
+  <div id="wait">Opening CampusSaathi…</div>
+  <script>window.addEventListener('flutter-first-frame', () => document.getElementById('wait')?.remove());</script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

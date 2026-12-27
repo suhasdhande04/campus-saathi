@@ -1,0 +1,10 @@
+class: Confirmation
+table: saathi_confirmation
+serverOnly: true
+fields:
+  ticketId: int
+  visitor: String
+indexes:
+  saathi_confirmation_unique:
+    fields: ticketId, visitor
+    unique: true

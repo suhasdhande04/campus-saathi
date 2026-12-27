@@ -1,0 +1,8 @@
+class: Place
+fields:
+  code: String
+  facility: String
+  building: String
+  floor: String
+  direction: String
+  problems: List<String>

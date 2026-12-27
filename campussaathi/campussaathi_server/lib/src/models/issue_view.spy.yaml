@@ -1,0 +1,11 @@
+class: IssueView
+fields:
+  number: int
+  place: String
+  kind: String
+  flow: double
+  opened: DateTime
+  fixed: DateTime?
+  votes: int
+  participated: bool
+  high: bool
