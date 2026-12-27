@@ -1,0 +1,7 @@
+id,facility,building,floor,landmark
+W01,Water filter,Lecture Hall A,Ground floor,Enter through the main doors and turn left at the noticeboard.
+W02,Water filter,Library,First floor,Look opposite the lift beside the reading room.
+W03,Water filter,Student Centre,Ground floor,Follow the covered walkway to the canteen entrance.
+R01,Washroom,Lecture Hall A,First floor,Turn right at the stairs and follow the corridor to the end.
+R02,Washroom,Library,Ground floor,Walk past the issue desk and take the first left.
+R03,Washroom,Sports Hall,Ground floor,Go through the lobby towards the changing rooms.
